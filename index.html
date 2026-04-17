@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>LexIQ</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LexIQ">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TAB CONTENT AREA                        -->
+<!-- ════════════════════════════════════════ -->
+<div class="tab-content">
+
+  <!-- ══ HOME TAB ══ -->
+  <div class="tab-pane active" id="tab-home">
+
+    <!-- ── HERO HEADER ── -->
+    <div style="flex-shrink:0">
+
+      <!-- Full-bleed premium header -->
+      <div style="padding:52px 22px 24px;position:relative;overflow:hidden;background:#000">
+
+        <!-- Ambient glow top-right -->
+        <div style="position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.15) 0%,transparent 65%);pointer-events:none"></div>
+        <!-- Ambient glow bottom-left -->
+        <div style="position:absolute;bottom:-40px;left:-20px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(94,92,230,.1) 0%,transparent 65%);pointer-events:none"></div>
+
+        <!-- App name -->
+        <div style="margin-bottom:22px;position:relative">
+
+          <div style="display:flex;align-items:flex-start;justify-content:space-between">
+
+            <!-- LOGO BLOCK -->
+            <div>
+              <!-- Dot + label -->
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px">
+                <div style="width:6px;height:6px;border-radius:50%;background:#0a84ff;box-shadow:0 0 8px #0a84ff,0 0 16px rgba(10,132,255,.4)"></div>
+                <span style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.35)">Vocabulary App</span>
+              </div>
+
+              <!-- LexIQ wordmark -->
+              <div style="display:flex;align-items:center;line-height:1;margin-bottom:6px">
+                <span style="font-family:-apple-system,'SF Pro Display','Helvetica Neue',sans-serif;font-size:50px;font-weight:900;color:#fff;letter-spacing:-3px">Lex</span><span style="font-family:-apple-system,'SF Pro Display','Helvetica Neue',sans-serif;font-size:50px;font-weight:900;letter-spacing:-3px;background:linear-gradient(135deg,#0a84ff 0%,#40c8ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">IQ</span>
+              </div>
+
+              <!-- Tagline -->
+              <div style="font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.5px;font-weight:400">1279 words · MTT Exam Prep</div>
+            </div>
+
+            <!-- BADGES -->
+            <div style="display:flex;flex-direction:column;gap:7px;align-items:flex-end;padding-top:2px">
+              <div style="display:flex;gap:6px">
+                <div style="padding:7px 13px;border-radius:100px;font-size:12px;font-weight:700;background:rgba(255,159,10,.12);color:var(--org);border:1px solid rgba(255,159,10,.2);display:flex;align-items:center;gap:4px">🔥 <span id="h-streak">0</span></div>
+                <div style="padding:7px 13px;border-radius:100px;font-size:12px;font-weight:700;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.1)">Lv <span id="h-lv" style="color:#40c8ff">1</span></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- XP row -->
+        <div style="display:flex;align-items:center;gap:10px;position:relative">
+          <div style="flex:1;height:3px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden">
+            <div id="h-xp" style="height:100%;background:linear-gradient(90deg,#0a84ff,#5ac8fa);border-radius:10px;transition:width .6s;width:0%;box-shadow:0 0 10px rgba(10,132,255,.6)"></div>
+          </div>
+          <div style="font-size:10px;color:rgba(255,255,255,.3);white-space:nowrap;letter-spacing:.3px"><span id="h-xpl">0</span> / 300 XP</div>
+        </div>
+      </div>
+
+      <!-- thin separator line -->
+      <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(10,132,255,.3),transparent)"></div>
+
+      <!-- Big welcome stat card -->
+      <div style="background:linear-gradient(135deg,#0a1929 0%,#0d2040 50%,#0a1929 100%);border-radius:22px;padding:20px 22px;margin-bottom:14px;position:relative;overflow:hidden">
+        <!-- decorative circle -->
+        <div style="position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(10,132,255,.08);pointer-events:none"></div>
+        <div style="position:absolute;right:20px;bottom:-30px;width:80px;height:80px;border-radius:50%;background:rgba(90,200,250,.05);pointer-events:none"></div>
+
+        <div style="font-size:10px;font-weight:700;color:rgba(10,132,255,.7);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px">Your Progress</div>
+        <div style="display:flex;align-items:flex-end;gap:6px;margin-bottom:4px">
+          <div style="font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:#fff;line-height:1" id="h-lrn">0</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.4);padding-bottom:8px">/ 1279 words</div>
+        </div>
+        <div style="font-size:12px;color:rgba(255,255,255,.35)">mastered so far</div>
+
+        <!-- mini stats row inside card -->
+        <div style="display:flex;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06)">
+          <div>
+            <div style="font-size:16px;font-weight:700;color:var(--blue)" id="h-acc">—</div>
+            <div style="font-size:9px;color:rgba(255,255,255,.3);margin-top:1px;text-transform:uppercase;letter-spacing:.8px">Accuracy</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,.06)"></div>
+          <div>
+            <div style="font-size:16px;font-weight:700;color:var(--org)" id="h-day">0</div>
+            <div style="font-size:9px;color:rgba(255,255,255,.3);margin-top:1px;text-transform:uppercase;letter-spacing:.8px">Today</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,.06)"></div>
+          <div>
+            <div style="font-size:16px;font-weight:700;color:var(--org)" id="h-streak-2">0</div>
+            <div style="font-size:9px;color:rgba(255,255,255,.3);margin-top:1px;text-transform:uppercase;letter-spacing:.8px">Day Streak</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily goal bar -->
+      <div style="background:var(--s1);border-radius:16px;padding:14px 16px;margin-bottom:22px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:6px">
+            <span style="font-size:13px">🎯</span>
+            <span style="font-size:12px;font-weight:600;color:var(--t2)">Daily Goal</span>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:var(--green)" id="h-gtext">0 / 20</span>
+        </div>
+        <div style="height:4px;background:var(--s2);border-radius:10px;overflow:hidden">
+          <div id="h-gfill" style="height:100%;background:linear-gradient(90deg,var(--green),#6ee7b7);border-radius:10px;transition:width .4s;width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── QUICK START ── -->
+    <div style="padding:0 20px 6px;font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;flex-shrink:0">Quick Start</div>
+
+    <div style="padding:0 20px;display:flex;flex-direction:column;gap:8px;flex-shrink:0;padding-bottom:16px">
+
+      <!-- Flashcards — premium gradient card -->
+      <div onclick="switchTab('study')" style="display:flex;align-items:center;gap:14px;padding:16px;background:linear-gradient(135deg,#0a1929,#0d2a4a);border-radius:18px;cursor:pointer;border:1px solid rgba(10,132,255,.12);transition:opacity .12s" ontouchstart="">
+        <div style="width:50px;height:50px;border-radius:14px;background:rgba(10,132,255,.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🃏</div>
+        <div style="flex:1">
+          <div style="font-size:15px;font-weight:700;color:var(--blue);margin-bottom:3px">Flashcards</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.35);line-height:1.4">1279 words · spaced repetition · mastery</div>
+        </div>
+        <div style="width:28px;height:28px;border-radius:8px;background:rgba(10,132,255,.1);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:16px">›</div>
+      </div>
+
+      <!-- 2 column grid -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+
+        <div onclick="switchTab('quiz');selectQType('mixed')" style="background:var(--s1);border-radius:16px;padding:14px;cursor:pointer;border:1px solid rgba(255,255,255,.04)" ontouchstart="">
+          <div style="font-size:22px;margin-bottom:8px">🎯</div>
+          <div style="font-size:13px;font-weight:700;color:var(--org);margin-bottom:2px">Mixed</div>
+          <div style="font-size:10px;color:var(--t3);line-height:1.3">All types · adaptive</div>
+          <div style="margin-top:8px;display:inline-block;font-size:8px;font-weight:700;padding:2px 7px;border-radius:100px;background:rgba(255,159,10,.1);color:var(--org)">EXAM MODE</div>
+        </div>
+
+        <div onclick="switchTab('quiz');selectQType('weak')" style="background:var(--s1);border-radius:16px;padding:14px;cursor:pointer;border:1px solid rgba(255,255,255,.04)" ontouchstart="">
+          <div style="font-size:22px;margin-bottom:8px">💪</div>
+          <div style="font-size:13px;font-weight:700;color:var(--pink);margin-bottom:2px">Weak Words</div>
+          <div style="font-size:10px;color:var(--t3);line-height:1.3">Your hardest words</div>
+          <div style="margin-top:8px;font-size:10px;color:var(--t3)" id="home-weak-count">0 words</div>
+        </div>
+
+        <div onclick="switchTab('ai')" style="background:var(--s1);border-radius:16px;padding:14px;cursor:pointer;border:1px solid rgba(94,92,230,.1)" ontouchstart="">
+          <div style="font-size:22px;margin-bottom:8px">✦</div>
+          <div style="font-size:13px;font-weight:700;color:var(--ind);margin-bottom:2px">AI Tutor</div>
+          <div style="font-size:10px;color:var(--t3);line-height:1.3">Ask anything · get help</div>
+        </div>
+
+        <div onclick="openConfusables()" style="background:var(--s1);border-radius:16px;padding:14px;cursor:pointer;border:1px solid rgba(255,255,255,.04)" ontouchstart="">
+          <div style="font-size:22px;margin-bottom:8px">🔄</div>
+          <div style="font-size:13px;font-weight:700;color:var(--yel);margin-bottom:2px">Similar Words</div>
+          <div style="font-size:10px;color:var(--t3);line-height:1.3">ability vs skill vs talent</div>
+        </div>
+
+      </div>
+
+      <!-- Bottom row: Spelling -->
+      <div onclick="switchTab('quiz');selectQType('spelling')" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--s1);border-radius:16px;cursor:pointer;border:1px solid rgba(94,92,230,.08)" ontouchstart="">
+        <div style="width:42px;height:42px;border-radius:12px;background:rgba(94,92,230,.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">✍️</div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:600;color:var(--ind);margin-bottom:2px">Spelling Test</div>
+          <div style="font-size:11px;color:var(--t3)">Type the word from memory — no multiple choice</div>
+        </div>
+        <div style="font-size:9px;font-weight:700;padding:3px 8px;border-radius:100px;background:rgba(94,92,230,.1);color:var(--ind);flex-shrink:0">New</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ STUDY TAB (Flashcards) ══ -->
+  <div class="tab-pane" id="tab-study">
+    <div class="study-header">
+      <div class="study-h-row">
+        <div class="study-title">Flashcards</div>
+        <div style="font-size:11px;color:var(--t3)" id="fc-mastery-lbl">0 learned</div>
+      </div>
+      <div class="fc-filter-row" id="fc-filters">
+        <button class="fpill on" onclick="setFF('all',this)">All</button>
+        <button class="fpill" onclick="setFF('easy',this)">Easy</button>
+        <button class="fpill" onclick="setFF('medium',this)">Medium</button>
+        <button class="fpill" onclick="setFF('hard',this)">Hard</button>
+        <button class="fpill" onclick="setFF('noun',this)">Nouns</button>
+        <button class="fpill" onclick="setFF('verb',this)">Verbs</button>
+        <button class="fpill" onclick="setFF('adj',this)">Adj</button>
+        <button class="fpill" onclick="setFF('new',this)">New only</button>
+      </div>
+    </div>
+    <div class="fc-counter-row" style="padding:0 20px 8px" id="fc-counter-row">
+      <span id="fc-cnt">1 / 1279</span>
+      <span id="fc-status">Tap to reveal</span>
+    </div>
+    <div class="fc-area" id="fc-area"></div>
+    <div class="fc-tap-hint" id="fc-hint">Tap the card to reveal</div>
+    <div class="rate-bar" id="fc-rates" style="display:none">
+      <div class="rb rb-a" onclick="rate(0)">✗<span>Again</span></div>
+      <div class="rb rb-h" onclick="rate(1)">△<span>Hard</span></div>
+      <div class="rb rb-g" onclick="rate(2)">✓<span>Good</span></div>
+      <div class="rb rb-e" onclick="rate(3)">★<span>Easy</span></div>
+    </div>
+  </div>
+
+  <!-- ══ QUIZ TAB ══ -->
+  <div class="tab-pane" id="tab-quiz">
+    <div class="quiz-tab-header">
+      <div class="study-title">Practice</div>
+      <div style="font-size:12px;color:var(--t3);margin-top:3px">Select a type and start</div>
+    </div>
+
+    <!-- 2×3 quiz type grid -->
+    <div class="quiz-type-grid">
+      <div class="qt-card qt-syn" id="qt-synonym" onclick="selectQType('synonym')">
+        <div class="qt-ico">🔗</div>
+        <div class="qt-name" style="color:#a78bfa">Synonyms</div>
+        <div class="qt-desc">Same meaning</div>
+        <div class="qt-mtt">LexIQ</div>
+      </div>
+      <div class="qt-card qt-ant" id="qt-antonym" onclick="selectQType('antonym')">
+        <div class="qt-ico">⚡</div>
+        <div class="qt-name" style="color:#f87171">Antonyms</div>
+        <div class="qt-desc">Opposite meaning</div>
+        <div class="qt-mtt">LexIQ</div>
+      </div>
+      <div class="qt-card qt-def" id="qt-definition" onclick="selectQType('definition')">
+        <div class="qt-ico">📖</div>
+        <div class="qt-name" style="color:#6ee7b7">Definitions</div>
+        <div class="qt-desc">Match word to meaning</div>
+      </div>
+      <div class="qt-card qt-fill" id="qt-fill" onclick="selectQType('fill')">
+        <div class="qt-ico">✏️</div>
+        <div class="qt-name" style="color:#7dd3fc">Fill the Blank</div>
+        <div class="qt-desc">Complete the sentence</div>
+      </div>
+      <div class="qt-card qt-mixed" id="qt-mixed" onclick="selectQType('mixed')">
+        <div class="qt-ico">🎯</div>
+        <div class="qt-name" style="color:#fcd34d">Mixed</div>
+        <div class="qt-desc">All types · adaptive</div>
+      </div>
+      <div class="qt-card qt-weak" id="qt-weak" onclick="selectQType('weak')">
+        <div class="qt-ico">💪</div>
+        <div class="qt-name" style="color:#f9a8d4">Weak Words</div>
+        <div class="qt-desc">Your error words</div>
+      </div>
+    </div>
+
+    <!-- Spelling card full width -->
+    <div style="padding:0 10px 14px 10px;flex-shrink:0">
+      <div class="qt-card qt-spell" id="qt-spelling" style="grid-column:span 2;display:flex;align-items:center;gap:12px;padding:14px 16px" onclick="selectQType('spelling')">
+        <div style="font-size:26px">✍️</div>
+        <div>
+          <div class="qt-name" style="color:#a5b4fc;font-size:14px">Spelling Test</div>
+          <div class="qt-desc" style="font-size:11px">Type the word from memory — no multiple choice</div>
+        </div>
+        <div style="margin-left:auto;font-size:9px;font-weight:700;padding:2px 8px;border-radius:100px;background:rgba(94,92,230,.2);color:var(--ind)">New</div>
+      </div>
+    </div>
+
+    <!-- Settings panel (shows after selecting type) -->
+    <div class="quiz-settings" id="quiz-settings" style="display:none">
+      <div style="height:.5px;background:var(--ln);margin-bottom:14px"></div>
+      <div class="qs-row">
+        <div class="qs-lbl">Difficulty</div>
+        <div style="display:flex;gap:6px" id="qs-diff">
+          <button class="qspill on" onclick="setQD('all',this)">All</button>
+          <button class="qspill" onclick="setQD('easy',this)">Easy</button>
+          <button class="qspill" onclick="setQD('medium',this)">Medium</button>
+          <button class="qspill" onclick="setQD('hard',this)">Hard</button>
+        </div>
+      </div>
+      <div class="qs-row" id="qs-cnt-row">
+        <div class="qs-lbl">Questions</div>
+        <div style="display:flex;gap:6px" id="qs-cnt">
+          <button class="qspill on" onclick="setQC(10,this)">10</button>
+          <button class="qspill" onclick="setQC(20,this)">20</button>
+          <button class="qspill" onclick="setQC(30,this)">30</button>
+          <button class="qspill" onclick="setQC(50,this)">50</button>
+        </div>
+      </div>
+      <div class="qs-row">
+        <div class="qs-lbl">Speed</div>
+        <button class="speed-pill" id="speed-toggle" onclick="toggleSpeed()">⏱ Speed OFF</button>
+      </div>
+    </div>
+    <button class="start-quiz-btn" id="start-quiz-btn" style="display:none" onclick="launchQuiz()">▶ Start</button>
+  </div>
+
+  <!-- ══ WORDS TAB ══ -->
+  <div class="tab-pane" id="tab-words">
+    <div class="words-header">
+      <div class="study-title" style="margin-bottom:12px">Words <span style="color:var(--t3);font-size:15px;font-weight:400">(1279)</span></div>
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-inp" type="text" placeholder="Search..." id="w-search" oninput="renderWords()">
+      </div>
+      <div class="wf-scroll">
+        <button class="wfp on" onclick="setWF('all',this)">All</button>
+        <button class="wfp" onclick="setWF('easy',this)">Easy</button>
+        <button class="wfp" onclick="setWF('medium',this)">Medium</button>
+        <button class="wfp" onclick="setWF('hard',this)">Hard</button>
+        <button class="wfp" onclick="setWF('noun',this)">Nouns</button>
+        <button class="wfp" onclick="setWF('verb',this)">Verbs</button>
+        <button class="wfp" onclick="setWF('adj',this)">Adj</button>
+        <button class="wfp" onclick="setWF('learned',this)">Learned ✓</button>
+        <button class="wfp" onclick="setWF('new',this)">New</button>
+      </div>
+    </div>
+    <div class="words-list" id="words-list"></div>
+
+    <!-- Word detail overlay inside words tab -->
+    <div class="word-detail" id="word-detail">
+      <div class="wd-scroll">
+        <div class="wd-hero">
+          <div class="wd-back-row">
+            <div class="back-btn" onclick="closeWordDetail()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15,18 9,12 15,6"/></svg></div>
+            <span style="font-size:13px;color:var(--t3)">Word Detail</span>
+          </div>
+          <div class="wd-word" id="wd-word"></div>
+          <div class="wd-tags" id="wd-tags"></div>
+          <div class="stars-row" id="wd-stars" style="margin-top:8px"></div>
+        </div>
+        <div class="wd-body">
+          <div class="wd-sec" style="display:flex;gap:12px">
+            <div style="flex:1"><div class="wd-sec-lbl">Tajik 🇹🇯</div><div class="wd-taj" id="wd-taj" style="font-size:14px">—</div></div>
+            <div style="flex:1"><div class="wd-sec-lbl">Russian 🇷🇺</div><div style="font-size:14px;font-weight:700;color:#7dd3fc" id="wd-rus">—</div></div>
+          </div>
+          <div class="wd-sec"><div class="wd-sec-lbl">Definition</div><div class="wd-def" id="wd-def"></div></div>
+          <div class="wd-sec"><div class="wd-sec-lbl">Example</div><div class="wd-ex" id="wd-ex"></div></div>
+          <div class="wd-sec"><div class="wd-sec-lbl">Synonyms</div><div class="wd-chips" id="wd-syn"></div></div>
+          <div class="wd-sec"><div class="wd-sec-lbl">Antonyms</div><div class="wd-chips" id="wd-ant"></div></div>
+          <div class="wd-sec">
+            <div class="wd-sec-lbl">Your Progress</div>
+            <div style="font-size:12px;color:var(--t3)" id="wd-prog-txt"></div>
+            <div class="wd-prog-bar"><div class="wd-pb-fill" id="wd-pb" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+      <button class="wd-practice" onclick="practiceWord()">Practice This Word</button>
+    </div>
+
+    <!-- Confusables overlay inside words tab -->
+    <div class="cf-overlay" id="cf-overlay">
+      <div class="wd-hero" style="padding-bottom:4px">
+        <div class="wd-back-row">
+          <div class="back-btn" onclick="closeCF()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15,18 9,12 15,6"/></svg></div>
+          <span style="font-size:18px;font-weight:700">Similar Words</span>
+        </div>
+        <div style="font-size:12px;color:var(--t3);line-height:1.5">Words that look similar but mean different things.</div>
+      </div>
+      <div class="cf-scroll" id="cf-list"></div>
+    </div>
+  </div>
+
+  <!-- ══ PROGRESS TAB ══ -->
+  <div class="tab-pane" id="tab-progress">
+    <div class="prog-header"><div class="study-title">My Progress</div></div>
+    <div class="prog-body">
+      <div class="prog-4grid">
+        <div class="prog-tile"><div class="prog-ico" style="background:rgba(94,92,230,.1)">🎓</div><div><div class="prog-n" style="color:var(--ind)" id="p-xp">0</div><div class="prog-l">Total XP</div></div></div>
+        <div class="prog-tile"><div class="prog-ico" style="background:rgba(255,159,10,.08)">🔥</div><div><div class="prog-n" style="color:var(--org)" id="p-str">0</div><div class="prog-l">Day Streak</div></div></div>
+        <div class="prog-tile"><div class="prog-ico" style="background:rgba(48,209,88,.08)">✅</div><div><div class="prog-n" style="color:var(--green)" id="p-lrn">0</div><div class="prog-l">Learned</div></div></div>
+        <div class="prog-tile"><div class="prog-ico" style="background:rgba(10,132,255,.08)">🎯</div><div><div class="prog-n" style="color:var(--blue)" id="p-acc">—</div><div class="prog-l">Accuracy</div></div></div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-t">Accuracy by Mode</div>
+        <div class="acc-row"><div class="acc-lbl">Synonyms</div><div class="acc-track"><div class="acc-fill" id="a-s" style="background:var(--ind);width:0%"></div></div><div class="acc-val" id="a-st" style="color:var(--ind)">—</div></div>
+        <div class="acc-row"><div class="acc-lbl">Antonyms</div><div class="acc-track"><div class="acc-fill" id="a-a" style="background:var(--red);width:0%"></div></div><div class="acc-val" id="a-at" style="color:var(--red)">—</div></div>
+        <div class="acc-row"><div class="acc-lbl">Definitions</div><div class="acc-track"><div class="acc-fill" id="a-d" style="background:var(--green);width:0%"></div></div><div class="acc-val" id="a-dt" style="color:var(--green)">—</div></div>
+        <div class="acc-row"><div class="acc-lbl">Fill Blank</div><div class="acc-track"><div class="acc-fill" id="a-f" style="background:var(--teal);width:0%"></div></div><div class="acc-val" id="a-ft" style="color:var(--teal)">—</div></div>
+        <div class="acc-row"><div class="acc-lbl">Spelling</div><div class="acc-track"><div class="acc-fill" id="a-p" style="background:var(--ind);width:0%"></div></div><div class="acc-val" id="a-pt" style="color:var(--ind)">—</div></div>
+      </div>
+      <div class="ach-title">Achievements</div>
+      <div class="ach-wrap" id="ach-grid"></div>
+      <div class="weak-card">
+        <div class="acc-t">Hardest Words</div>
+        <div id="wk-list"></div>
+      </div>
+      <button class="reset-btn" onclick="if(confirm('Reset all?'))doReset()">Reset Progress</button>
+    </div>
+  </div>
+
+  <!-- ══ AI TUTOR TAB ══ -->
+  <div class="tab-pane" id="tab-ai">
+    <div class="ai-tab-header">
+      <div class="ai-tab-title">AI Tutor ✦</div>
+      <div class="ai-tab-sub">Ask anything about MTT words, grammar,<br>exam tips, or get word explanations.</div>
+    </div>
+    <div class="ai-suggestions" id="ai-sugs">
+      <div class="ai-sug-lbl">Quick questions</div>
+      <div class="ai-sug-grid">
+        <div class="ai-sug-card" onclick="askSuggestion(this)">
+          <div class="ai-sug-ico">📝</div>
+          <div class="ai-sug-t">What is MTT?</div>
+          <div class="ai-sug-s">Explain the MTT exam format</div>
+        </div>
+        <div class="ai-sug-card" onclick="askSuggestion(this)">
+          <div class="ai-sug-ico">🔗</div>
+          <div class="ai-sug-t">Synonym tips</div>
+          <div class="ai-sug-s">How to quickly find synonyms</div>
+        </div>
+        <div class="ai-sug-card" onclick="askSuggestion(this)">
+          <div class="ai-sug-ico">⚡</div>
+          <div class="ai-sug-t">Hard words</div>
+          <div class="ai-sug-s">Most difficult MTT vocabulary</div>
+        </div>
+        <div class="ai-sug-card" onclick="askSuggestion(this)">
+          <div class="ai-sug-ico">🧠</div>
+          <div class="ai-sug-t">Memory tricks</div>
+          <div class="ai-sug-s">Tips to memorize words faster</div>
+        </div>
+        <div class="ai-sug-card" onclick="askSuggestion(this)">
+          <div class="ai-sug-ico">📖</div>
+          <div class="ai-sug-t">Explain a word</div>
+          <div class="ai-sug-s">Type any word for full explanation</div>
+        </div>
+        <div class="ai-sug-card" onclick="askSuggestion(this)">
+          <div class="ai-sug-ico">🎯</div>
+          <div class="ai-sug-t">Exam strategy</div>
+          <div class="ai-sug-s">Best way to prepare for MTT</div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-chat" id="ai-chat">
+      <!-- messages injected here -->
+    </div>
+    <div class="ai-typing" id="ai-typing">
+      <div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div>
+    </div>
+    <div class="ai-clear-btn" onclick="clearAIChat()">Clear conversation</div>
+    <div class="ai-input-bar">
+      <textarea class="ai-textarea" id="ai-input" placeholder="Ask anything about MTT words..." rows="1" onkeydown="aiKeyDown(event)" oninput="autoResize(this)"></textarea>
+      <button class="ai-send-btn" onclick="sendAIMessage()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ ACTIVE QUIZ OVERLAY (above all tabs) ══ -->
+  <div class="quiz-screen" id="quiz-screen">
+    <div class="qz-header">
+      <div class="qz-prog-track"><div class="qz-prog" id="qz-prog"></div></div>
+      <div class="qz-meta-row">
+        <span id="qz-cnt">1/10</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="timer-ring" id="timer-ring" style="display:none">
+            <svg width="36" height="36" viewBox="0 0 36 36">
+              <circle class="t-track" cx="18" cy="18" r="15.5"/>
+              <circle class="t-fill" id="t-fill" cx="18" cy="18" r="15.5"/>
+            </svg>
+            <div class="t-num" id="t-num">10</div>
+          </div>
+          <span class="qz-pts" id="qz-pts">0 pts</span>
+        </div>
+      </div>
+    </div>
+    <div class="qz-body" id="qz-body">
+      <div class="qz-type-lbl"><span id="qz-type-lbl">Synonym</span><span id="qz-badges"></span></div>
+      <div class="qz-word-card">
+        <div class="qz-prompt" id="qz-prompt">Choose the synonym for:</div>
+        <div id="qz-target"></div>
+      </div>
+      <div class="qz-options" id="qz-opts"></div>
+      <div class="qz-feedback" id="qz-fb"></div>
+      <div class="ai-explain-box" id="ai-box">
+        <div class="ai-lbl"><span class="ai-spin" id="ai-spin"></span> <span id="ai-head">AI Explanation</span></div>
+        <div class="ai-body" id="ai-body">Loading...</div>
+      </div>
+      <!-- Spelling input area (shown only in spell mode) -->
+      <div id="spell-area" style="display:none">
+        <div class="sp-hint-row">
+          <span style="color:var(--t3)" id="sp-lbl">letters</span>
+          <span style="color:var(--blue);cursor:pointer;font-weight:600" onclick="spHint()">💡 Hint</span>
+        </div>
+        <input class="sp-input" type="text" id="sp-inp" autocomplete="off" autocorrect="off" spellcheck="false" oninput="spCheck()">
+        <div class="sp-keys" id="sp-keys"></div>
+        <button class="sp-submit" id="sp-sub" onclick="submitSpell()">Check Answer</button>
+      </div>
+    </div>
+    <button class="qz-next-btn" id="qz-next" onclick="nextQ()">Next →</button>
+
+    <!-- Result overlay -->
+    <div class="result-overlay" id="result-overlay">
+      <div class="res-ring" id="res-ring"><div class="res-pct" id="res-pct">0%</div><div class="res-plbl">Score</div></div>
+      <div class="res-grade" id="res-grade"></div>
+      <div class="res-sub" id="res-sub"></div>
+      <div class="res-grid">
+        <div class="res-tile"><div class="res-n" style="color:var(--green)" id="res-c">0</div><div class="res-l">Correct</div></div>
+        <div class="res-tile"><div class="res-n" style="color:var(--red)" id="res-w">0</div><div class="res-l">Wrong</div></div>
+        <div class="res-tile"><div class="res-n" style="color:var(--org)" id="res-xp">+0</div><div class="res-l">XP</div></div>
+      </div>
+      <div class="res-wrongs" id="res-wl"></div>
+      <div class="res-btns">
+        <button class="rb1" onclick="closeQuiz()">Done</button>
+        <button class="rb2" onclick="retryQuiz()">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end tab-content -->
+
+<!-- ════════════ BOTTOM TAB BAR ════════════ -->
+<nav class="tab-bar">
+  <div class="tab-btn active" id="tb-home" onclick="switchTab('home')">
+    <div class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+    <span class="t-lbl">Home</span>
+  </div>
+  <div class="tab-btn" id="tb-study" onclick="switchTab('study')">
+    <div class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+    <span class="t-lbl">Flashcards</span>
+  </div>
+  <div class="tab-btn" id="tb-quiz" onclick="switchTab('quiz')">
+    <div class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg></div>
+    <span class="t-lbl">Quiz</span>
+  </div>
+  <div class="tab-btn" id="tb-words" onclick="switchTab('words')">
+    <div class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+    <span class="t-lbl">Words</span>
+  </div>
+  <div class="tab-btn" id="tb-progress" onclick="switchTab('progress')">
+    <div class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+    <span class="t-lbl">Progress</span>
+  </div>
+  <div class="tab-btn" id="tb-ai" onclick="switchTab('ai')">
+    <div class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M12 12v2"/><path d="M8 16h8"/><path d="M6 20h12"/><circle cx="12" cy="8" r="1.5" fill="currentColor"/></svg></div>
+    <span class="t-lbl">AI Tutor</span>
+  </div>
+</nav>
+
+<script src="js/app.js"></script>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').then(r=>console.log('SW registered')).catch(e=>console.log('SW error',e));
+  });
+}
+</script>
+</body>
+</html>
